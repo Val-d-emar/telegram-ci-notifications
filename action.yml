@@ -65,6 +65,9 @@ runs:
         PR_URL: ${{ github.event.pull_request.html_url }}
         COMMIT_MSG: ${{ github.event.head_commit.message }}
       run: |
+        # Отключаем Bash 5.2+ patsub_replacement, чтобы '&' в ${s//</&lt;} не подставлял '<'
+        shopt -u patsub_replacement 2>/dev/null || true
+        
         # 1. Проверка на бота
         if [[ "$IGNORE_BOTS" == "true" && "$ACTOR" == *"[bot]"* ]]; then
             echo "Actor is a bot. Skipping."
