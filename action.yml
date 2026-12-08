@@ -68,6 +68,11 @@ runs:
         # Отключаем Bash 5.2+ patsub_replacement, чтобы '&' в ${s//</&lt;} не подставлял '<'
         shopt -u patsub_replacement 2>/dev/null || true
         
+        # Очищаем токен и ID от случайно скопированных пробелов, \r и \n
+        TOKEN="${TOKEN//[[:space:]]/}"
+        CHAT_ID="${CHAT_ID//[[:space:]]/}"
+        THREAD_ID="${THREAD_ID//[[:space:]]/}"
+
         # 1. Проверка на бота
         if [[ "$IGNORE_BOTS" == "true" && "$ACTOR" == *"[bot]"* ]]; then
             echo "Actor is a bot. Skipping."
